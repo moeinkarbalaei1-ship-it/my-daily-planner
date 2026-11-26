@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8ff">
+  <title>My Daily Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">برنامه‌ریز شخصی تو</p>
+        <h1>برنامه امروز من <span class="sparkle">✦</span></h1>
+        <p class="subtitle">قدم‌های کوچک، پیشرفت‌های بزرگ.</p>
+      </div>
+      <div class="date-card">
+        <span class="date-label">امروز</span>
+        <strong id="todayDate">—</strong>
+      </div>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-heading">
+        <div>
+          <h2>پیشرفت روزانه</h2>
+          <p id="progressText">هنوز کاری ثبت نکرده‌ای.</p>
+        </div>
+        <strong class="progress-number" id="progressPercent">0٪</strong>
+      </div>
+      <div class="progress-track" aria-label="درصد پیشرفت">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-foot">
+        <span id="completedCount">۰ کار انجام‌شده</span>
+        <span id="totalCount">۰ کار در برنامه</span>
+      </div>
+    </section>
+
+    <section class="planner-layout">
+      <section class="form-card">
+        <div class="section-title">
+          <div class="title-icon">＋</div>
+          <div>
+            <h2 id="formHeading">افزودن کار جدید</h2>
+            <p>کاری که می‌خواهی انجام بدهی بنویس.</p>
+          </div>
+        </div>
+        <form id="taskForm">
+          <label for="taskTitle">عنوان کار</label>
+          <input id="taskTitle" type="text" maxlength="90" placeholder="مثلاً: تمرین پایتون" required>
+          <div class="time-fields">
+            <div>
+              <label for="startTime">از ساعت</label>
+              <input id="startTime" type="time" value="09:00" required>
+            </div>
+            <div>
+              <label for="endTime">تا ساعت</label>
+              <input id="endTime" type="time" value="10:00" required>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <div class="form-actions">
+            <button class="primary-button" id="submitButton" type="submit">＋ افزودن به برنامه</button>
+            <button class="text-button hidden" id="cancelEdit" type="button">لغو ویرایش</button>
+          </div>
+        </form>
+        <div class="tip">
+          <span>💡</span>
+          <p>زمان‌بندی واقع‌بینانه کمک می‌کند برنامه‌ات را راحت‌تر انجام بدهی.</p>
+        </div>
+      </section>
+
+      <section class="tasks-section">
+        <div class="tasks-heading">
+          <div>
+            <h2>فهرست کارها</h2>
+            <p>برای علامت‌زدن کارهای تمام‌شده، تیک کنارشان را بزن.</p>
+          </div>
+          <span class="task-badge" id="taskBadge">۰ کار</span>
+        </div>
+        <div class="filter-row" role="group" aria-label="فیلتر کارها">
+          <button class="filter-button active" data-filter="all" type="button">همه</button>
+          <button class="filter-button" data-filter="active" type="button">در انتظار</button>
+          <button class="filter-button" data-filter="done" type="button">انجام‌شده</button>
+        </div>
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-illustration">🗓️</div>
+          <h3>هنوز برنامه‌ای نداری</h3>
+          <p>اولین کارت را از فرم کناری اضافه کن تا روزت را بچینی.</p>
+        </div>
+      </section>
+    </section>
+    <footer>ساخته‌شده برای روزهای پربار تو <span>♥</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
